@@ -1,0 +1,23 @@
+{
+  "provider_source": {
+    "id": "example-openai-source",
+    "type": "openai_chat_completion",
+    "api_base": "https://api.openai.com/v1",
+    "key": [
+      "REPLACE_WITH_YOUR_MODEL_KEY"
+    ],
+    "provider": "openai",
+    "provider_type": "chat_completion",
+    "enable": true,
+    "timeout": 120,
+    "proxy": "",
+    "custom_headers": {}
+  },
+  "provider": {
+    "id": "example-model",
+    "type": "openai_chat_completion",
+    "provider_source_id": "example-openai-source",
+    "model": "REPLACE_WITH_SUPPORTED_MODEL",
+    "enable": true
+  }
+}

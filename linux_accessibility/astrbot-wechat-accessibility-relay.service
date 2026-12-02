@@ -1,0 +1,19 @@
+[Unit]
+Description=AstrBot WeChat AT-SPI read-only host relay
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/etc/astrbot-wechat.env
+WorkingDirectory=/opt/astrbot-wechat
+ExecStart=/usr/bin/python3 /opt/astrbot-wechat/linux_accessibility/relay.py
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=20
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

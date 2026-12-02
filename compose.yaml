@@ -1,0 +1,59 @@
+name: astrbot-wechat
+services:
+  astrbot-wechat:
+    image: ${ASTRBOT_IMAGE:?Set ASTRBOT_IMAGE to a pullable AstrBot image}
+    pull_policy: missing
+    container_name: astrbot-wechat
+    hostname: astrbot-wechat
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6186:6185"
+      - "127.0.0.1:6190:6190"
+    volumes:
+      - ./data:/AstrBot/data
+      - ./bridge_plugin:/AstrBot/data/plugins/astrbot_plugin_wechat_desktop:ro
+      - ./provider_plugin:/AstrBot/data/plugins/xiaoye_stream_only_provider:ro
+      - ./api_ops_plugin:/AstrBot/data/plugins/astrbot_plugin_api_ops:ro
+      - ./persona_public.json:/AstrBot/persona_public.json:ro
+      - ./secrets/wechat.env:/run/secrets/wechat_web_credentials:ro
+      - ./secrets/agent-mcp-token:/run/secrets/agent-mcp-token:ro
+      - ./secrets/api-ops.json:/run/secrets/api_ops.json:ro
+    environment:
+      TZ: ${TZ:-Asia/Singapore}
+      PYTHONDONTWRITEBYTECODE: "1"
+      WECHAT_ADAPTER_MODE: ${WECHAT_ADAPTER_MODE:-platform}
+      WECHAT_SEND_TRANSPORT: ${WECHAT_SEND_TRANSPORT:-ui}
+      WECHAT_API_URL: ${WECHAT_API_URL:-http://wechat-selkies:3000}
+      WECHAT_TARGET: ${WECHAT_TARGET:-示例联系人}
+      WECHAT_CREDENTIALS_FILE: /run/secrets/wechat_web_credentials
+      WECHAT_NATIVE_SOCKET: /AstrBot/data/plugin_data/wechat_desktop/native.sock
+      WECHAT_MCP_TOKEN_FILE: /run/secrets/agent-mcp-token
+      WECHAT_MCP_BIND: 0.0.0.0
+      API_OPS_SECRET_FILE: /run/secrets/api_ops.json
+      API_OPS_PUBLIC_PERSONA_FILE: /AstrBot/persona_public.json
+    networks:
+      - wechat-desktop
+    mem_limit: ${ASTRBOT_MEMORY:-1g}
+    cpus: ${ASTRBOT_CPUS:-1.0}
+    pids_limit: ${ASTRBOT_PIDS:-256}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:6185/', timeout=5).close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+networks:
+  wechat-desktop:
+    external: true
+    name: ${WECHAT_NETWORK:-wechat-selkies_default}

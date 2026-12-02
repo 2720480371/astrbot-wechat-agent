@@ -1,0 +1,11 @@
+name: astrbot_plugin_wechat_desktop
+display_name: 微信 AgentMCP 助手
+desc: 原生消息数据、WeChatDesktopAdapter 平台适配器、无视觉文字监听和独立认证 AgentMCP，配合微信控件接口执行操作。
+short_desc: 微信原生数据与 AgentMCP
+version: v0.7.0
+author: local
+repo: ""
+astrbot_version: ">=4.29.1,<5"
+support_platforms:
+  - webchat
+  - wechat_desktop

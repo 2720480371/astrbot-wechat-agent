@@ -1,0 +1,69 @@
+{
+  "watchdog_enabled": {
+    "description": "是否启用后台健康巡检与私聊告警（默认关闭）",
+    "type": "bool",
+    "default": false
+  },
+  "watchdog_diff_enabled": {
+    "description": "是否开启站点A倍率与站点B渠道/价格变动巡检提醒（默认关闭）",
+    "type": "bool",
+    "default": false
+  },
+  "watchdog_confirm_failures": {
+    "description": "连续失败几次后触发告警（默认 1）",
+    "type": "int",
+    "default": 1
+  },
+  "watchdog_quiet_hours": {
+    "description": "北京时间告警静默时段（格式 HH-HH，如 23-8，留空不静默）",
+    "type": "string",
+    "default": ""
+  },
+  "watchdog_daily_digest_hour": {
+    "description": "北京时间每日运维日报发送小时（0-23，如 21 表示每晚21点后发送一次，留空关闭）",
+    "type": "string",
+    "default": ""
+  },
+  "public_cache_ttl_seconds": {
+    "description": "公开可用模型列表内存缓存 TTL（秒）",
+    "type": "int",
+    "default": 60
+  },
+  "public_model_allowlist": {
+    "description": "对外展示的公开模型白名单（为空时展示过滤后可用模型）",
+    "type": "list",
+    "default": []
+  },
+  "watchdog_interval_seconds": {
+    "description": "Watchdog 巡检周期（秒）",
+    "type": "int",
+    "default": 300
+  },
+  "watchdog_cooldown_seconds": {
+    "description": "Watchdog 同一目标重复告警冷却时间（秒）",
+    "type": "int",
+    "default": 600
+  },
+  "watchdog_alert_session": {
+    "description": "Watchdog 告警目标私聊 UMO（仅允许私聊会话，禁止群聊）",
+    "type": "string",
+    "default": ""
+  },
+  "community_daily_budget_usd": {
+    "description": "可选：初始北京时间每日社区活动硬预算上限（USD）",
+    "type": "string",
+    "default": ""
+  },
+  "owner_wxids": {
+    "description": "允许私聊执行 API 运维的主人账号 ID 列表",
+    "type": "list",
+    "default": []
+  },
+  "private_platforms": {
+    "description": "允许主人私聊运维的 IM 平台名称列表",
+    "type": "list",
+    "default": [
+      "wechat_desktop"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=AstrBot WeChat native database read-only relay
+After=docker.service
+Wants=docker.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/etc/astrbot-wechat.env
+WorkingDirectory=/opt/astrbot-wechat
+Environment=PYTHONUNBUFFERED=1
+ExecStartPre=/usr/bin/python3 /opt/astrbot-wechat/native_data/key_discovery.py --container ${WECHAT_CONTAINER} --output /opt/astrbot-wechat/secrets/linux-db-keys.json --reuse-verified
+ExecStart=/usr/bin/python3 /opt/astrbot-wechat/native_data/relay.py --container ${WECHAT_CONTAINER} --target ${WECHAT_TARGET} --keys /opt/astrbot-wechat/secrets/linux-db-keys.json --output /opt/astrbot-wechat/data/plugin_data/wechat_desktop/native.json
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+name: astrbot_plugin_api_ops
+display_name: API 运维助手
+desc: Sub2API 与 New API 安全运维插件，提供角色渠道隔离、工具物理剥离、二次确认与脱敏审计。
+short_desc: Sub2API / New API 安全运维
+version: v0.1.0
+author: local
+repo: ""
+astrbot_version: ">=4.29.1,<5"
+support_platforms:
+  - webchat
+  - wechat_desktop

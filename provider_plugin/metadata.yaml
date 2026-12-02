@@ -1,0 +1,5 @@
+name: xiaoye_stream_only_provider
+display_name: 小叶流式模型适配
+desc: 复用 AstrBot 的流式解析，为仅接受流式请求的模型提供完整响应，兼容聊天、工具与定时任务。
+version: v1.0.0
+author: xiaoye

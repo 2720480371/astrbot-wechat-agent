@@ -1,0 +1,18 @@
+AstrBot WeChat Agent
+
+This private project integrates with AstrBot v4.29.1, upstream commit
+dffe922773725e9c178392c423676ad65044748c.
+Upstream: https://github.com/AstrBotDevs/AstrBot
+AstrBot is licensed under the GNU Affero General Public License, version 3.
+See LICENSE for the license text.
+
+provider_plugin/ preserves the locally maintained xiaoye_stream_only_provider
+compatibility adapter from the existing deployment. Its metadata and author
+attribution are retained. It subclasses AstrBot's provider implementation.
+
+The WeChat desktop is supplied separately by wechat-selkies and Selkies/Pelorus.
+This repository does not redistribute the WeChat client, container image, model
+credentials, or runtime conversation database.
+
+Runtime data and screenshots may be sent to the model service configured by
+the deployment owner. Repository privacy does not change that runtime behavior.

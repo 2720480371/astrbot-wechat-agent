@@ -1,0 +1,6 @@
+aiohttp>=3.10,<4
+Pillow>=11,<13
+mcp==1.30.0
+cryptography>=46,<48
+PyYAML>=6,<7
+zstandard>=0.23,<1

@@ -1,0 +1,22 @@
+{
+  "owner_wxids": [],
+  "group_reply_enabled": false,
+  "recharge_enabled": false,
+  "activity_enabled": false,
+  "recharge_rates": {
+    "fuhuayun": "",
+    "haina": ""
+  },
+  "sub2api": {
+    "base_url": "https://site-a.example.com",
+    "read_key": "",
+    "write_key": "",
+    "public_models": []
+  },
+  "newapi": {
+    "base_url": "https://site-b.example.com",
+    "admin_token": "",
+    "user_id": "",
+    "public_models": []
+  }
+}
