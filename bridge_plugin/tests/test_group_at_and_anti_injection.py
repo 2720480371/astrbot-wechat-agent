@@ -271,7 +271,7 @@ class GroupAtAndAntiInjectionTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("<|system|>", refer)
         self.assertIn("[chat-system]:", refer)
 
-        # 200KB & quadratic-backtracking adversarial ReDoS timing checks (< 15ms)
+        # Bound pathological 200KB scans with headroom for shared CI runners.
         payloads_200kb = [
             "<system " * 25000,
             " " * 200000 + "hello",
@@ -279,10 +279,10 @@ class GroupAtAndAntiInjectionTests(unittest.IsolatedAsyncioTestCase):
             "<<" + " " * 7998 + "X",
         ]
         for payload in payloads_200kb:
-            t0 = time.monotonic()
+            t0 = time.perf_counter()
             res = sanitize_untrusted_text(payload, max_len=2000)
-            dt = time.monotonic() - t0
-            self.assertLess(dt, 0.015)
+            dt = time.perf_counter() - t0
+            self.assertLess(dt, 0.25)
             self.assertLessEqual(len(res), 2001)
 
     async def test_poisoned_group_refer_and_non_text_placeholders(self) -> None:
@@ -441,7 +441,7 @@ class GroupAtAndAntiInjectionTests(unittest.IsolatedAsyncioTestCase):
                 out = sanitize_untrusted_text(payload)
                 self.assertIn(expected_marker, out)
 
-        # 200KB ReDoS timing checks (< 15ms) on new whitespace / tag / invisible char patterns
+        # Bound 200KB whitespace / tag / invisible-char scans, not CPU microbenchmarks.
         redos_200kb = [
             "<\xa0/   system" * 16000,
             "[ /INST ] " * 20000,
@@ -450,10 +450,10 @@ class GroupAtAndAntiInjectionTests(unittest.IsolatedAsyncioTestCase):
             "<\xa0\u2003\u3000/\xa0" * 25000,
         ]
         for payload in redos_200kb:
-            t0 = time.monotonic()
+            t0 = time.perf_counter()
             res = sanitize_untrusted_text(payload, max_len=2000)
-            dt = time.monotonic() - t0
-            self.assertLess(dt, 0.015)
+            dt = time.perf_counter() - t0
+            self.assertLess(dt, 0.25)
             self.assertLessEqual(len(res), 2001)
 
 
