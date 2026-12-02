@@ -343,7 +343,9 @@ class SendQueue:
                 except Exception as exc:
                     logger.warning("SendQueue 发送失败 (%s): %s", item.target, type(exc).__name__)
                     if not item.future.done():
-                        item.future.set_exception(exc)
+                        # Keep sender frames without exporting this live worker frame:
+                        # traceback consumers may clear suspended frames on Python 3.12.
+                        item.future.set_exception(exc.with_traceback(exc.__traceback__.tb_next))
                 finally:
                     self._current_item = None
             except asyncio.CancelledError:
